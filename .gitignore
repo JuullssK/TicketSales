@@ -1,3 +1,7 @@
 target/
 .idea/
 *.iml
+
+.vscode/
+config/*.local.properties
+.env

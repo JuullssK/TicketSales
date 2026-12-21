@@ -38,9 +38,9 @@ public final class MonitoringDemo {
             server.start();
 
             try {
-                System.out.println("Metrics: http://127.0.0.1:8081/metrics");
-                System.out.println("Available seats: " + AVAILABLE_SEATS);
-                System.out.println("Commands: buy, exit.");
+                System.out.println("Метрики доступны по адресу http://127.0.0.1:8081/metrics");
+                System.out.println("Доступно мест — " + AVAILABLE_SEATS);
+                System.out.println("Команды — buy (купить билет), exit (выйти).");
                 runPurchases(service);
             } finally {
                 server.stop(0);
@@ -51,8 +51,8 @@ public final class MonitoringDemo {
     }
 
     private static void runPurchases(TicketService service) {
-        Event event = new Event(1L, "Demo concert", AVAILABLE_SEATS);
-        Customer customer = new Customer(1L, "Demo customer");
+        Event event = new Event(1L, "Учебный концерт", AVAILABLE_SEATS);
+        Customer customer = new Customer(1L, "Учебный покупатель");
         long nextTicketId = 1L;
 
         try (Scanner scanner = new Scanner(System.in)) {
@@ -64,16 +64,16 @@ public final class MonitoringDemo {
                 }
 
                 if (!"buy".equalsIgnoreCase(command)) {
-                    System.out.println("Enter buy or exit.");
+                    System.out.println("Введите buy для покупки или exit для выхода.");
                     continue;
                 }
 
                 try {
                     service.buyTicket(nextTicketId, event, customer);
-                    System.out.println("SUCCESS. Ticket ID: " + nextTicketId);
+                    System.out.println("Билет куплен. Номер билета — " + nextTicketId);
                     nextTicketId++;
                 } catch (IllegalStateException exception) {
-                    System.out.println("ERROR. " + exception.getMessage());
+                    System.out.println("Ошибка. " + exception.getMessage());
                 }
             }
         }
